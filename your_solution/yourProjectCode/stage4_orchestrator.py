@@ -1,4 +1,4 @@
-import json
+﻿import json
 import os
 import sys
 import time
@@ -165,7 +165,7 @@ def recalculate_budget(plan: dict, data_objs: dict):
             tid, t_ids = item, traveler_ids
         elif isinstance(item, dict):
             tid = item.get("transport_id") or item.get("id")
-            t_ids = item.get("traveler_ids", traveler_ids)
+            t_ids = item.get("traveler_ids", [])
         else:
             continue
         price_pp = t_map.get(tid, {}).get("price_pp", 0)
@@ -214,7 +214,7 @@ def recalculate_budget(plan: dict, data_objs: dict):
                 aid, t_ids = item, traveler_ids
             elif isinstance(item, dict):
                 aid = item.get("activity_id") or item.get("id")
-                t_ids = item.get("traveler_ids", traveler_ids)
+                t_ids = item.get("traveler_ids", [])
             else:
                 continue
             price_pp = a_map.get(aid, {}).get("price_pp", 0)
