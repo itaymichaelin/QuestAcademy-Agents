@@ -155,11 +155,17 @@
       "budget": {
         "total": 10840,
         "by_category": {
-          "transport": 960,
+          "transport": 1600,
           "lodging": 7200,
-          "activities": 3840,
+          "activities": 2040,
           "documents": 0,
           "local_transport": 0
+        },
+        "per_traveler": {
+          "noa": 2710,
+          "dana": 2710,
+          "itai": 2710,
+          "ran": 2710
         }
       }
     },
@@ -303,9 +309,15 @@
         "by_category": {
           "transport": 5200,
           "lodging": 4480,
-          "activities": 2500,
+          "activities": 580,
           "documents": 0,
-          "local_transport": 400
+          "local_transport": 500
+        },
+        "per_traveler": {
+          "noa": 2690,
+          "itai": 2690,
+          "ran": 2690,
+          "yael": 2690
         }
       }
     }
