@@ -133,17 +133,30 @@ def sanitize_plan(plan: dict, is_alternative: bool = False):
 
 
 def recalculate_budget(plan: dict, data_objs: dict):
-    """Deterministically recalculates budget from the data files."""
+    """Deterministically recalculates budget from the data files (matching validate.py)."""
     if not isinstance(plan, dict) or not plan.get("destination"):
         return
 
     dest = plan["destination"]
     traveler_ids = plan.get("traveler_ids", [])
-    num_travelers = len(traveler_ids)
+    cost = {i: 0.0 for i in traveler_ids}
+    cat = {"transport": 0.0, "lodging": 0.0, "activities": 0.0, "documents": 0.0, "local_transport": 0.0}
 
-    # 1. Transport
-    t_map = _index_by_id(data_objs["transport"], ["transport_id", "id"])
-    transport_cost = 0
+    # 1. Documents
+    rules = data_objs["rules"]
+    docs_rules = rules.get("documents", {})
+    for doc in plan.get("documents", []):
+        if not isinstance(doc, dict):
+            continue
+        did = doc.get("document_id") or doc.get("id")
+        fee = docs_rules.get(did, {}).get("fee_pp_ils", 0)
+        for i in doc.get("traveler_ids", []):
+            if i in cost:
+                cost[i] += fee
+                cat["documents"] += fee
+
+    # 2. Transport
+    t_map = _index_by_id(data_objs["transport"], ["id", "transport_id"])
     t_items = plan.get("transport", [])
     if isinstance(t_items, dict):
         t_items = list(t_items.values())
@@ -155,16 +168,18 @@ def recalculate_budget(plan: dict, data_objs: dict):
             t_ids = item.get("traveler_ids", traveler_ids)
         else:
             continue
-        t_obj = t_map.get(tid, {})
-        price = _get_price(t_obj, ["price_per_person", "price_ils", "price", "cost_per_person", "cost"])
-        transport_cost += price * len(t_ids)
+        price_pp = t_map.get(tid, {}).get("price_pp", 0)
+        for i in t_ids:
+            if i in cost:
+                cost[i] += price_pp
+                cat["transport"] += price_pp
 
-    # 2. Lodging
-    h_map = _index_by_id(data_objs["hotels"], ["hotel_id", "id"])
-    lodging_cost = 0
+    # 3. Lodging
+    h_map = _index_by_id(data_objs["hotels"], ["id", "hotel_id"])
     lodging_items = plan.get("lodging", [])
     if isinstance(lodging_items, dict):
         lodging_items = [lodging_items]
+    total_nights = 0
     for item in lodging_items:
         if not isinstance(item, dict):
             continue
@@ -176,25 +191,21 @@ def recalculate_budget(plan: dict, data_objs: dict):
             d2 = datetime.strptime(item["check_out"], "%Y-%m-%d")
             nights = max(1, (d2 - d1).days)
         nights = nights or max(1, len(plan.get("days", [])) - 1)
-        rooms = item.get("rooms", [])
-        if rooms and isinstance(rooms, list):
-            room_types = {}
-            for r in h_obj.get("rooms", []):
-                if isinstance(r, dict):
-                    rt = r.get("type") or r.get("room_type")
-                    room_types[rt] = _get_price(r, ["price_per_night", "price_ils", "price", "cost_per_night"])
-            for r in rooms:
-                if isinstance(r, dict):
-                    rtype = r.get("room_type") or r.get("type")
-                    p = room_types.get(rtype, _get_price(h_obj, ["price_per_night", "price_ils", "price"]))
-                    lodging_cost += p * nights
-        else:
-            p = _get_price(h_obj, ["price_per_night", "price_ils", "price"])
-            lodging_cost += p * nights
+        total_nights = max(total_nights, nights)
+        room_prices = h_obj.get("room_price_per_night", {})
+        for room in item.get("rooms", []):
+            if not isinstance(room, dict):
+                continue
+            rt = room.get("room_type") or room.get("type")
+            occ = room.get("traveler_ids", [])
+            price = room_prices.get(rt, 0) * nights
+            cat["lodging"] += price
+            for i in occ:
+                if i in cost:
+                    cost[i] += price / max(len(occ), 1)
 
-    # 3. Activities
-    a_map = _index_by_id(data_objs["activities"], ["activity_id", "id"])
-    activities_cost = 0
+    # 4. Activities
+    a_map = _index_by_id(data_objs["activities"], ["id", "activity_id"])
     for day in plan.get("days", []):
         if not isinstance(day, dict):
             continue
@@ -206,36 +217,26 @@ def recalculate_budget(plan: dict, data_objs: dict):
                 t_ids = item.get("traveler_ids", traveler_ids)
             else:
                 continue
-            a_obj = a_map.get(aid, {})
-            price = _get_price(a_obj, ["price_per_person", "price_ils", "price", "cost_per_person", "cost"])
-            activities_cost += price * len(t_ids)
+            price_pp = a_map.get(aid, {}).get("price_pp", 0)
+            for i in t_ids:
+                if i in cost:
+                    cost[i] += price_pp
+                    cat["activities"] += price_pp
 
-    # 4. Documents & Local Transport from rules.json
-    rules = data_objs["rules"]
-    dest_rules = {}
-    if isinstance(rules, dict):
-        dest_rules = rules.get("destinations", {}).get(dest, rules.get(dest, {}))
-    local_per_day = _get_price(dest_rules, ["local_transport_per_person_per_day", "local_transport_per_day", "local_transport"])
-    num_days = len(plan.get("days", []))
-    local_transport_cost = local_per_day * num_travelers * num_days
+    # 5. Local Transport
+    dinfo = rules.get("destinations", {}).get(dest, {})
+    ndays = (total_nights + 1) if total_nights > 0 else len(plan.get("days", []))
+    lt_pp = dinfo.get("local_transport_pp_per_day", 0) * ndays
+    for i in traveler_ids:
+        cost[i] += lt_pp
+        cat["local_transport"] += lt_pp
 
-    doc_cost = 0
-    for doc in plan.get("documents", []):
-        if isinstance(doc, dict):
-            doc_cost += _get_price(doc, ["cost", "price", "fee"])
-
-    total = transport_cost + lodging_cost + activities_cost + doc_cost + local_transport_cost
-    if total > 0:
-        plan["budget"] = {
-            "total": total,
-            "by_category": {
-                "transport": transport_cost,
-                "lodging": lodging_cost,
-                "activities": activities_cost,
-                "documents": doc_cost,
-                "local_transport": local_transport_cost,
-            },
-        }
+    total = round(sum(cat.values()))
+    plan["budget"] = {
+        "total": total,
+        "by_category": {k: round(v) for k, v in cat.items()},
+        "per_traveler": {k: round(v) for k, v in cost.items()},
+    }
 
 
 LOGISTICS_SYSTEM = (
