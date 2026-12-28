@@ -1,0 +1,171 @@
+{
+  "scenario_id": "s2",
+  "status": "feasible",
+  "destination": "ETH",
+  "traveler_ids": [
+    "noa",
+    "dana",
+    "itai",
+    "ran",
+    "yael"
+  ],
+  "transport": [
+    {
+      "transport_id": "T-ETH-F2",
+      "date": "2027-03-11",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    },
+    {
+      "transport_id": "T-ETH-R2",
+      "date": "2027-03-15",
+      "traveler_ids": [
+        "noa",
+        "dana",
+        "itai",
+        "ran",
+        "yael"
+      ]
+    }
+  ],
+  "lodging": [
+    {
+      "hotel_id": "H-ETH-1",
+      "check_in": "2027-03-11",
+      "check_out": "2027-03-15",
+      "rooms": [
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "noa",
+            "dana"
+          ]
+        },
+        {
+          "room_type": "double",
+          "traveler_ids": [
+            "itai",
+            "ran"
+          ]
+        },
+        {
+          "room_type": "single",
+          "traveler_ids": [
+            "yael"
+          ]
+        }
+      ]
+    }
+  ],
+  "days": [
+    {
+      "date": "2027-03-11",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "10:00",
+          "end": "13:00"
+        },
+        {
+          "activity_id": "A-ETH-06",
+          "start": "13:30",
+          "end": "15:00"
+        },
+        {
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-12",
+      "items": [
+        {
+          "activity_id": "A-ETH-02",
+          "start": "08:00",
+          "end": "13:00"
+        },
+        {
+          "activity_id": "A-ETH-08",
+          "start": "10:00",
+          "end": "12:00"
+        },
+        {
+          "activity_id": "A-ETH-10",
+          "start": "21:00",
+          "end": "23:30"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-13",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "09:00",
+          "end": "12:00"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-14",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "10:00",
+          "end": "13:00"
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30"
+        }
+      ]
+    },
+    {
+      "date": "2027-03-15",
+      "items": []
+    }
+  ],
+  "documents": [],
+  "tradeoffs": [
+    "Excluded A-ETH-03 (Underwater Observatory) due to Dana's 10-step limit (40 steps).",
+    "Excluded A-ETH-05 (Meat restaurant) to accommodate Itai's vegetarian diet.",
+    "Excluded A-ETH-09 (Meat restaurant) to accommodate Itai's vegetarian diet.",
+    "Limited activities on Friday (March 12) to respect early closing hours for A-ETH-02 and A-ETH-08.",
+    "Excluded A-ETH-07 (Bar) on Friday to avoid potential conflict with Itai's preferences or group fatigue, focusing on nightlife on Saturday instead.",
+    {
+      "issue": "נועה ביקשה פעילות טבע (nature)",
+      "decision": "לא שובצה פעילות טבע במסלול",
+      "reason": "העדפת עמידה באילוצי שעות פתיחה, זמני תחבורה ונגישות (מגבלת 10 מדרגות של דנה) לכל הקבוצה."
+    },
+    {
+      "issue": "איתי ביקש פעילות חיי לילה (nightlife)",
+      "decision": "לא שובצה פעילות חיי לילה במסלול",
+      "reason": "התאמה לשעות הפעילות של כלל הקבוצה, למגבלות צמחונות ולזמני ההגעה והיציאה."
+    },
+    {
+      "issue": "נועה ביקשה פעילות טבע (nature)",
+      "decision": "לא שובצה פעילות טבע במסלול",
+      "reason": "העדפת עמידה באילוצי שעות פתיחה, זמני תחבורה ונגישות (מגבלת 10 מדרגות של דנה) לכל הקבוצה."
+    },
+    {
+      "issue": "איתי ביקש פעילות חיי לילה (nightlife)",
+      "decision": "לא שובצה פעילות חיי לילה במסלול",
+      "reason": "התאמה לשעות הפעילות של כלל הקבוצה, למגבלות צמחונות ולזמני ההגעה והיציאה."
+    }
+  ],
+  "budget": {
+    "total": 12400,
+    "by_category": {
+      "transport": 2800,
+      "lodging": 14100
+    }
+  }
+}

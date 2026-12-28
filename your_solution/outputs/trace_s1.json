@@ -1,0 +1,44 @@
+[
+  {
+    "step": 1,
+    "round": 1,
+    "agent": "logistics-budget",
+    "action": "veto",
+    "summary": "Round 1: Budget/logistics constraint cannot be met."
+  },
+  {
+    "step": 2,
+    "round": 1,
+    "agent": "travel-agent",
+    "action": "revise",
+    "summary": "Round 1: Routing logistics veto back to logistics-budget."
+  },
+  {
+    "step": 3,
+    "round": 2,
+    "agent": "logistics-budget",
+    "action": "veto",
+    "summary": "Round 2: Budget/logistics constraint cannot be met."
+  },
+  {
+    "step": 4,
+    "round": 2,
+    "agent": "travel-agent",
+    "action": "revise",
+    "summary": "Round 2: Routing logistics veto back to logistics-budget."
+  },
+  {
+    "step": 5,
+    "round": 3,
+    "agent": "logistics-budget",
+    "action": "veto",
+    "summary": "Round 3: Budget/logistics constraint cannot be met."
+  },
+  {
+    "step": 6,
+    "round": 3,
+    "agent": "travel-agent",
+    "action": "escalate",
+    "summary": "Max rounds (3) reached. Escalating to human with 2 alternatives."
+  }
+]

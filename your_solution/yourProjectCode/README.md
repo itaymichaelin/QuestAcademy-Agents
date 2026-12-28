@@ -1,6 +1,6 @@
-כאן שמים את כל תיקיית הפרויקט שכתבתם: הקוד, הסוכנים וההגדרות. בלי `.env` אמיתי, `node_modules` ו-`venv`.
-חובה: קובץ `README.md` בתיקייה הזאת עם פסקה "איך מריצים" (3 עד 5 שורות), וקובץ `.env.example` עם שמות המפתחות הנדרשים בלי הערכים, למשל:
+# Project Code - How to Run
 
-```
-OPENAI_API_KEY=
-```
+1. Copy env.example to .env in the repository root and set GEMINI_API_KEY.
+2. Install dependencies: pip install google-genai python-dotenv
+3. Run orchestrator: python your_solution/yourProjectCode/stage4_orchestrator.py
+4. Validate outputs: python instructions_and_data/selfValidationTool/validate.py

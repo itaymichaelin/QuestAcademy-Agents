@@ -1,0 +1,24 @@
+{
+  "approved": false,
+  "veto_reason": "No valid hotel matches all constraints. Dana requires max_stairs: 0, and Noa requires needs_quiet: true. The only hotel in ETH satisfying both is H-ETH-1 (0 steps, quiet: true), but H-ETH-1's double room price per night is 900 ILS (for 4 nights = 3600 ILS). With 3 travelers (Noa, Dana, Ran), we need either a single and a double room or multiple rooms, pushing lodging and total costs beyond Ran's personal budget of 3200 ILS (Ran's share of transport + lodging + local transport exceeds 3200 ILS).",
+  "destination": "ETH",
+  "transport": {
+    "outbound": "T-ETH-F1",
+    "return": "T-ETH-R1"
+  },
+  "lodging": {
+    "hotel_id": "H-ETH-1",
+    "rooms": []
+  },
+  "documents": [],
+  "budget": {
+    "total": 0,
+    "by_category": {
+      "transport": 0,
+      "lodging": 0,
+      "local_transport": 0,
+      "documents": 0
+    },
+    "per_traveler": {}
+  }
+}

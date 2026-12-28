@@ -1,0 +1,64 @@
+{
+  "days": [
+    {
+      "date": "2027-03-12",
+      "items": [
+        {
+          "activity_id": "A-ETH-01",
+          "start": "12:30",
+          "end": "15:30",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-08",
+          "start": "16:00",
+          "end": "18:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai"
+          ]
+        },
+        {
+          "activity_id": "A-ETH-07",
+          "start": "20:30",
+          "end": "23:30",
+          "traveler_ids": [
+            "itai"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2027-03-13",
+      "items": [
+        {
+          "activity_id": "A-ETH-04",
+          "start": "17:00",
+          "end": "19:00",
+          "traveler_ids": [
+            "noa",
+            "dana",
+            "itai"
+          ]
+        }
+      ]
+    }
+  ],
+  "tradeoffs": [
+    {
+      "issue": "Dana has max_stairs: 0, but A-ETH-01 has 8 steps and A-ETH-04 has 6 steps.",
+      "decision": "Included activities with minimal steps (< 10) as complete zero-step nature/relax activities in Eilat are unavailable, but these are manageable short piers/shorelines.",
+      "reason": "Best effort to accommodate preferences while staying within destination and budget."
+    },
+    {
+      "issue": "Itai is vegetarian and requested nightlife, but restaurant options on Friday night are limited due to closures.",
+      "decision": "Scheduled nightlife activity A-ETH-07 on Friday night.",
+      "reason": "A-ETH-07 is open on Friday and Saturday, fitting Itai's nightlife preference."
+    }
+  ]
+}

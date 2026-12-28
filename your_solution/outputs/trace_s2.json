@@ -1,0 +1,30 @@
+[
+  {
+    "step": 1,
+    "round": 1,
+    "agent": "logistics-budget",
+    "action": "propose",
+    "summary": "Round 1: Proposed destination ETH."
+  },
+  {
+    "step": 2,
+    "round": 1,
+    "agent": "itinerary",
+    "action": "propose",
+    "summary": "Round 1: Built 5-day itinerary."
+  },
+  {
+    "step": 3,
+    "round": 1,
+    "agent": "compliance",
+    "action": "approve",
+    "summary": "Round 1: Plan passed all hard constraints."
+  },
+  {
+    "step": 4,
+    "round": 1,
+    "agent": "travel-agent",
+    "action": "approve",
+    "summary": "Finalized feasible plan for s2."
+  }
+]

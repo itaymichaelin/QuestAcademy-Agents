@@ -1,0 +1,44 @@
+[
+  {
+    "step": 1,
+    "round": 1,
+    "agent": "logistics-budget",
+    "action": "veto",
+    "summary": "Round 1: Budget/logistics constraint cannot be met."
+  },
+  {
+    "step": 2,
+    "round": 1,
+    "agent": "travel-agent",
+    "action": "revise",
+    "summary": "Round 1: Routing logistics veto back to logistics-budget."
+  },
+  {
+    "step": 3,
+    "round": 2,
+    "agent": "logistics-budget",
+    "action": "propose",
+    "summary": "Round 2: Proposed destination ETH."
+  },
+  {
+    "step": 4,
+    "round": 2,
+    "agent": "itinerary",
+    "action": "propose",
+    "summary": "Round 2: Built 5-day itinerary."
+  },
+  {
+    "step": 5,
+    "round": 2,
+    "agent": "compliance",
+    "action": "approve",
+    "summary": "Round 2: Plan passed all hard constraints."
+  },
+  {
+    "step": 6,
+    "round": 2,
+    "agent": "travel-agent",
+    "action": "approve",
+    "summary": "Finalized feasible plan for s3."
+  }
+]

@@ -1,14 +1,20 @@
 # תרשים זרימה
 
-> אפשר להחליף בתמונה (`flow.png`). כאן שלד ב-Mermaid שמוצג אוטומטית ב-GitHub.
-
 ```mermaid
 flowchart TD
-    S[תרחיש] --> TA[סוכן הנסיעות]
-    TA --> A[סוכן מתמחה]
-    A --> TA
-    TA -->|פסילה: עד 3 סבבים| A
-    TA --> OK{אפשר לעמוד בהכול?}
-    OK -->|כן| P[trip_plan feasible]
-    OK -->|לא| H[trip_plan infeasible + שאלה לנועה]
+    S["תרחיש (s1–s4)"] --> TA["סוכן הנסיעות (Orchestrator)"]
+    TA --> LB["1. Logistics & Budget Agent<br/>(יעד, תחבורה, מלון, תקציב)"]
+    LB --> TA
+    TA -->|"וטו תקציב (עד 3 סבבים)"| LB
+    TA -->|"שלד מאושר"| IT["2. Itinerary Agent<br/>(מסלול יומי ופשרות)"]
+    IT --> TA
+    TA --> CG["3. Compliance & Guardrails Agent<br/>(דרכונים, מדרגות, שבת, זמנים, Grounding)"]
+    CG --> TA
+    TA -->|"פסילה / וטו (עד 3 סבבים)"| Repair{"מי אחראי לתיקון?"}
+    Repair -->|"לוגיסטיקה/תקציב/דרכון"| LB
+    Repair -->|"פעילות/שעות/זמנים"| IT
+    TA --> OK{"הכול אושר<br/>במגבלת 3 סבבים?"}
+    OK -->|"כן"| P["trip_plan (feasible)<br/>+ trace.json"]
+    OK -->|"לא"| ALT["בניית 2 חלופות מלאות<br/>(עם relaxes)"]
+    ALT --> H["trip_plan (infeasible)<br/>+ 2 חלופות + question_for_human<br/>+ trace.json"]
 ```

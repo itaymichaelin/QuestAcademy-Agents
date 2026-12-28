@@ -1,0 +1,32 @@
+{
+  "destination": "ETH",
+  "dates": {
+    "start": "2027-03-12",
+    "end": "2027-03-13"
+  },
+  "travelers": [
+    {
+      "id": "noa",
+      "preferences": [
+        "nature",
+        "quiet"
+      ]
+    },
+    {
+      "id": "dana",
+      "max_stairs": 0
+    },
+    {
+      "id": "itai",
+      "diet": "vegetarian",
+      "preferences": [
+        "nightlife"
+      ]
+    }
+  ],
+  "transport_windows": {
+    "arrival_first_day": "12:00",
+    "departure_last_day": "18:00"
+  },
+  "remaining_budget": 2000
+}

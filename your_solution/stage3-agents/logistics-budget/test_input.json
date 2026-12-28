@@ -1,0 +1,25 @@
+{
+  "scenario_id": "s2_unit_test",
+  "destination_hint": "ETH",
+  "dates": {
+    "start": "2027-03-11",
+    "end": "2027-03-15"
+  },
+  "travelers": [
+    {
+      "id": "noa",
+      "max_budget": 4000,
+      "needs_quiet": true
+    },
+    {
+      "id": "dana",
+      "max_budget": 4000,
+      "max_stairs": 0
+    },
+    {
+      "id": "ran",
+      "max_budget": 3200
+    }
+  ],
+  "group_budget": 11000
+}

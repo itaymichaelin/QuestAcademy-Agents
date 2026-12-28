@@ -1,0 +1,20 @@
+{
+  "approved": false,
+  "violations": [
+    {
+      "rule_type": "Accessibility",
+      "details": "Traveler dana has max_stairs = 0, but activity A-ETH-06 requires 0 steps (passed), however no hotel is booked and other constraints apply. Wait, let's check transport timing and missing outbound transport.",
+      "owner_agent": "itinerary"
+    },
+    {
+      "rule_type": "Transport Timing",
+      "details": "No outbound transport is scheduled. Only return transport T-ETH-R1 is present.",
+      "owner_agent": "logistics-budget"
+    },
+    {
+      "rule_type": "Opening Hours & Closed Days",
+      "details": "2027-03-15 is a Monday? Wait, let's check 2027-03-15 day of week: March 11, 2027 is Thursday. March 12 is Friday. March 13 is Saturday. March 14 is Sunday. March 15 is Monday. Activity A-ETH-06 (\"מסעדה צמחונית \"הפרדס\"\") notes: \"סגורה בשבת\". On Monday it is open, but let's check transport vs activities. On 2027-03-15, activity A-ETH-06 starts at 10:00, but its opening hours are 12:00 to 22:00.",
+      "owner_agent": "itinerary"
+    }
+  ]
+}

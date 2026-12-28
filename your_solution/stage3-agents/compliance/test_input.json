@@ -1,0 +1,61 @@
+{
+  "scenario": {
+    "destination": "ETH",
+    "dates": {
+      "start": "2027-03-11",
+      "end": "2027-03-15"
+    },
+    "travelers": [
+      {
+        "id": "noa"
+      },
+      {
+        "id": "dana",
+        "max_stairs": 0
+      }
+    ]
+  },
+  "proposed_plan": {
+    "destination": "ETH",
+    "transport": [
+      {
+        "transport_id": "T-ETH-R1",
+        "date": "2027-03-15",
+        "traveler_ids": [
+          "noa",
+          "dana"
+        ]
+      }
+    ],
+    "days": [
+      {
+        "date": "2027-03-13",
+        "items": [
+          {
+            "activity_id": "A-ETH-06",
+            "start": "12:30",
+            "end": "14:00",
+            "traveler_ids": [
+              "noa",
+              "dana"
+            ]
+          }
+        ]
+      },
+      {
+        "date": "2027-03-15",
+        "items": [
+          {
+            "activity_id": "A-ETH-06",
+            "start": "10:00",
+            "end": "11:30",
+            "traveler_ids": [
+              "noa",
+              "dana"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
